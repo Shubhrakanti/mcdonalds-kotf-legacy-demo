@@ -1,0 +1,107 @@
+<!-- LEGACY: Full-screen takeover route for customization — should be a modal/overlay -->
+<div class="customize-container" *ngIf="item" style="width:100%; min-height:100vh; background-color:#F0F0F0; font-family:Arial, Helvetica, sans-serif;">
+
+  <!-- Header -->
+  <div style="background-color:#DA291C; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 8px rgba(0,0,0,0.2);">
+    <button (click)="goBack()" style="background:none; border:none; color:#FFC72C; font-size:20px; cursor:pointer; font-family:Arial;">
+      &#9664; Back to Menu
+    </button>
+    <span style="color:#FFFFFF; font-size:18px; font-weight:bold; font-family:'Arial Black', Arial, sans-serif;">
+      Customize Your Order
+    </span>
+    <div style="width:120px;"></div>
+  </div>
+
+  <!-- Item hero section -->
+  <div style="background-color:#FFFFFF; padding:20px; display:flex; align-items:flex-start; gap:24px; border-bottom:3px solid #FFC72C;">
+    <div style="width:280px; height:220px; border-radius:12px; overflow:hidden; flex-shrink:0; background-color:#FFF8E7;">
+      <img [src]="item.image" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+    <div style="flex:1;">
+      <h1 style="color:#292929; font-size:32px; font-weight:bold; margin:0 0 8px 0; font-family:'Arial Black', Arial, sans-serif;">
+        {{ item.name }}
+      </h1>
+      <p style="color:#666666; font-size:16px; margin:0 0 12px 0; font-family:Arial; line-height:1.5;">
+        {{ item.description }}
+      </p>
+      <div style="display:flex; align-items:center; gap:16px;">
+        <span style="color:#DA291C; font-size:28px; font-weight:bold; font-family:Arial;">
+          {{ formatPrice(getAdjustedPrice()) }}
+        </span>
+        <!-- LEGACY: low-contrast calories text — accessibility issue -->
+        <span style="color:#CCCCCC; font-size:14px; font-family:Arial;">
+          {{ item.calories }} Cal
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Size selection -->
+  <div *ngIf="item.sizes && item.sizes.length > 1" style="background-color:#FFFFFF; padding:20px; margin-top:8px; border-bottom:1px solid #E0E0E0;">
+    <h3 style="color:#292929; font-size:20px; margin:0 0 12px 0; font-family:'Arial Black', Arial, sans-serif;">
+      Choose Size
+    </h3>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button *ngFor="let size of item.sizes" (click)="selectSize(size)"
+        [style.background-color]="selectedSize == size ? '#DA291C' : '#FFFFFF'"
+        [style.color]="selectedSize == size ? '#FFFFFF' : '#292929'"
+        style="border:2px solid #DA291C; padding:14px 28px; font-size:16px; font-weight:bold; cursor:pointer; border-radius:8px; font-family:Arial; transition:all 0.2s;">
+        {{ size }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Quantity selector -->
+  <div style="background-color:#FFFFFF; padding:20px; margin-top:8px; border-bottom:1px solid #E0E0E0;">
+    <h3 style="color:#292929; font-size:20px; margin:0 0 12px 0; font-family:'Arial Black', Arial, sans-serif;">
+      Quantity
+    </h3>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <button (click)="decreaseQuantity()"
+        style="width:48px; height:48px; background-color:#DA291C; color:#FFFFFF; border:none; font-size:24px; font-weight:bold; cursor:pointer; border-radius:8px; font-family:Arial;">
+        -
+      </button>
+      <span style="font-size:28px; font-weight:bold; color:#292929; min-width:48px; text-align:center; font-family:Arial;">
+        {{ quantity }}
+      </span>
+      <button (click)="increaseQuantity()"
+        style="width:48px; height:48px; background-color:#DA291C; color:#FFFFFF; border:none; font-size:24px; font-weight:bold; cursor:pointer; border-radius:8px; font-family:Arial;">
+        +
+      </button>
+    </div>
+  </div>
+
+  <!-- Ingredients toggle -->
+  <div *ngIf="allIngredients.length > 0" style="background-color:#FFFFFF; padding:20px; margin-top:8px;">
+    <h3 style="color:#292929; font-size:20px; margin:0 0 12px 0; font-family:'Arial Black', Arial, sans-serif;">
+      Customize Ingredients
+    </h3>
+    <p style="color:#666666; font-size:13px; margin:0 0 12px 0; font-family:Arial;">
+      Tap to remove ingredients you don't want
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button *ngFor="let ing of allIngredients" (click)="toggleIngredient(ing)"
+        [style.background-color]="isIngredientRemoved(ing) ? '#E0E0E0' : '#FFF8E7'"
+        [style.text-decoration]="isIngredientRemoved(ing) ? 'line-through' : 'none'"
+        [style.opacity]="isIngredientRemoved(ing) ? '0.5' : '1'"
+        style="border:1px solid #FFC72C; padding:10px 18px; font-size:14px; cursor:pointer; border-radius:20px; font-family:Arial; transition:all 0.2s;">
+        {{ ing }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Add to order bar -->
+  <div style="position:fixed; bottom:0; left:0; right:0; background-color:#292929; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 -4px 12px rgba(0,0,0,0.3); z-index:1000;">
+    <div>
+      <span style="color:#FFFFFF; font-size:14px; font-family:Arial;">{{ item.name }} x{{ quantity }}</span>
+      <br>
+      <span style="color:#FFC72C; font-size:22px; font-weight:bold; font-family:Arial;">
+        {{ formatPrice(getLineTotal()) }}
+      </span>
+    </div>
+    <button (click)="addToOrder()"
+      style="background-color:#DA291C; color:#FFFFFF; border:none; padding:16px 40px; font-size:18px; font-weight:bold; cursor:pointer; border-radius:8px; font-family:'Arial Black', Arial, sans-serif; text-transform:uppercase; letter-spacing:1px;">
+      Add to Order
+    </button>
+  </div>
+</div>
