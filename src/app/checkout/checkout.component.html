@@ -1,0 +1,89 @@
+<!-- LEGACY: Checkout / Confirmation screen with inline styles -->
+<div class="checkout-container" style="width:100%; min-height:100vh; background-color:#F0F0F0; font-family:Arial, Helvetica, sans-serif;">
+
+  <!-- Header -->
+  <div style="background-color:#DA291C; padding:12px 20px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,0.2);">
+    <!-- Inline SVG golden arches -->
+    <svg width="36" height="28" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="margin-right:10px;">
+      <path d="M 30 150 Q 30 10, 60 10 Q 90 10, 90 80 L 90 150 L 75 150 L 75 80 Q 75 30, 60 30 Q 45 30, 45 80 L 45 150 Z" fill="#FFC72C"/>
+      <path d="M 110 150 Q 110 80, 110 80 Q 110 30, 125 30 Q 140 30, 140 80 L 140 150 L 155 150 L 155 80 Q 155 10, 125 10 Q 95 10, 95 80 L 95 150 Z" fill="#FFC72C"/>
+    </svg>
+    <span style="color:#FFFFFF; font-size:20px; font-weight:bold; font-family:'Arial Black', Arial, sans-serif;">
+      Checkout
+    </span>
+  </div>
+
+  <!-- Pre-confirmation: Place Order -->
+  <div *ngIf="!isConfirmed && !isProcessing" style="text-align:center; padding:60px 20px;">
+    <h2 style="color:#292929; font-size:28px; font-family:'Arial Black', Arial, sans-serif; margin:0 0 16px 0;">
+      Ready to Order?
+    </h2>
+    <div style="background-color:#FFFFFF; border-radius:12px; padding:24px; margin:0 auto; max-width:400px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+      <p style="color:#666666; font-size:16px; font-family:Arial; margin:0 0 8px 0;">
+        Your Total
+      </p>
+      <p style="color:#DA291C; font-size:42px; font-weight:bold; font-family:'Arial Black', Arial, sans-serif; margin:0 0 24px 0;">
+        {{ formatPrice(total) }}
+      </p>
+      <button (click)="placeOrder()"
+        style="background-color:#DA291C; color:#FFFFFF; border:none; padding:18px 56px; font-size:20px; font-weight:bold; cursor:pointer; border-radius:10px; font-family:'Arial Black', Arial, sans-serif; text-transform:uppercase; letter-spacing:2px; box-shadow:0 4px 12px rgba(218,41,28,0.3); width:100%;">
+        Place Order
+      </button>
+    </div>
+  </div>
+
+  <!-- Processing -->
+  <div *ngIf="isProcessing" style="text-align:center; padding:100px 20px;">
+    <div style="font-size:60px; margin-bottom:20px; animation:spin 1s linear infinite;">&#9203;</div>
+    <h2 style="color:#DA291C; font-size:24px; font-family:'Arial Black', Arial, sans-serif;">
+      Processing Your Order...
+    </h2>
+    <p style="color:#666666; font-size:16px; font-family:Arial;">
+      Please wait while we prepare your order
+    </p>
+  </div>
+
+  <!-- Confirmation -->
+  <div *ngIf="isConfirmed" class="confirmation-panel" style="text-align:center; padding:40px 20px;">
+    <div style="background-color:#FFFFFF; border-radius:16px; padding:40px; margin:0 auto; max-width:500px; box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+      <!-- Golden arches large -->
+      <svg width="120" height="96" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:16px;">
+        <path d="M 30 150 Q 30 10, 60 10 Q 90 10, 90 80 L 90 150 L 75 150 L 75 80 Q 75 30, 60 30 Q 45 30, 45 80 L 45 150 Z" fill="#FFC72C"/>
+        <path d="M 110 150 Q 110 80, 110 80 Q 110 30, 125 30 Q 140 30, 140 80 L 140 150 L 155 150 L 155 80 Q 155 10, 125 10 Q 95 10, 95 80 L 95 150 Z" fill="#FFC72C"/>
+      </svg>
+
+      <div style="font-size:64px; margin-bottom:12px;">&#10004;</div>
+
+      <h1 style="color:#DA291C; font-size:32px; font-family:'Arial Black', Arial, sans-serif; margin:0 0 8px 0;">
+        Thank You!
+      </h1>
+
+      <p style="color:#666666; font-size:18px; font-family:Arial; margin:0 0 24px 0;">
+        Your order has been placed successfully
+      </p>
+
+      <div style="background-color:#FFF8E7; border:2px solid #FFC72C; border-radius:12px; padding:20px; margin-bottom:24px;">
+        <p style="color:#666666; font-size:14px; font-family:Arial; margin:0 0 4px 0;">
+          Order Number
+        </p>
+        <p style="color:#292929; font-size:36px; font-weight:bold; font-family:'Arial Black', Arial, sans-serif; margin:0; letter-spacing:3px;">
+          {{ orderNumber }}
+        </p>
+      </div>
+
+      <p style="color:#666666; font-size:16px; font-family:Arial; margin:0 0 32px 0;">
+        Please proceed to the counter to pick up your order.<br>
+        <span style="font-style:italic; color:#DA291C;">"I'm Lovin' It"</span>
+      </p>
+
+      <button (click)="startNewOrder()"
+        style="background-color:#FFC72C; color:#292929; border:none; padding:16px 48px; font-size:18px; font-weight:bold; cursor:pointer; border-radius:10px; font-family:'Arial Black', Arial, sans-serif; text-transform:uppercase; letter-spacing:1px;">
+        Start New Order
+      </button>
+    </div>
+
+    <p style="color:#999999; font-size:12px; margin-top:40px; font-family:Arial;">
+      {{ config.footerText }}
+    </p>
+  </div>
+</div>
